@@ -1,0 +1,50 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int rollNo;
+    struct Node* next;
+};
+struct Node* createNode(int rollNo) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->rollNo = rollNo;
+    newNode->next = NULL;
+    return newNode;
+}
+void insertNode(struct Node** head, int rollNo) {
+    struct Node* newNode = createNode(rollNo);
+    if (*head == NULL) {
+        *head = newNode;
+    } else {
+        struct Node* temp = *head;
+        while (temp->next != NULL)
+            temp = temp->next;
+        temp->next = newNode;
+    }
+}
+void displayList(struct Node* head) {
+    printf("Roll Numbers in Linked List: ");
+    while (head != NULL) {
+        printf("%d", head->rollNo);
+        if (head->next != NULL)
+            printf(" → ");
+        head = head->next;
+    }
+    printf("\n");
+}
+
+int main() {
+    struct Node* head = NULL;
+    int myRollNo = 101;
+    insertNode(&head, myRollNo);
+    int teamRollNos[] = {102, 103, 104};
+    int teamSize = sizeof(teamRollNos) / sizeof(teamRollNos[0]);
+
+    for (int i = 0; i < teamSize; i++) {
+        insertNode(&head, teamRollNos[i]);
+    }
+
+    displayList(head);
+
+    return 0;
+}
